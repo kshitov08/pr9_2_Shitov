@@ -1,0 +1,32 @@
+import autobase.Employee as Emp
+
+fun main(){
+    println("Введите имя диспетчера")
+    var dispName: String = readln()
+    var dispetcher = Dispetcher(dispName)
+    println("Введите его почасовую оплату")
+    var dispOpl: Int = readln()!!.toInt()
+    println("Сколько часов он отработал")
+    var dispHours: Int = readln()!!.toInt()
+    println("Введите имя водителя")
+    var drivName: String = readln()
+    var driver = Driver(drivName)
+    println("Введите его почасовую оплату")
+    var drivPay: Int = readln()!!.toInt()
+    println("Сколько часов он отработал")
+    var drivHours: Int = readln()!!.toInt()
+    println("Введите гос номер машины")
+    var carPlate: String = readln()
+    var car = Avto(carPlate, false)
+    println("Введите пункт назначения")
+    var destination: String = readln()
+    var tripDest = Trip(destination, car)
+    dispetcher.ShowInfo()
+    var result = dispetcher.countPay(dispOpl, dispHours)
+    println("Зарплата диспетчера $result")
+    driver.ShowInfo()
+    var result1 = driver.countPay(drivPay, drivHours)
+    println("Зарплата водителя $result1")
+    var trip = dispetcher.assignTrip(driver, car, tripDest)
+
+}
